@@ -1,6 +1,6 @@
 ; CsvDoctor 免管理员安装器脚本（Inno Setup 6）
 #define AppName "CsvDoctor"
-#define AppVersion "0.2.0"
+#define AppVersion "0.3.0"
 
 [Setup]
 AppId={{CsvDoctor-0F2A-4C6E-9B31-8A7D2E1F3B44}
@@ -28,6 +28,6 @@ Source: "README.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{autodesktop}\CsvDoctor"; Filename: "{app}\CsvDoctor.cmd"; IconFilename: "{app}\icon.ico"; Comment: "CSV 数据体检"
+Name: "{autodesktop}\CsvDoctor"; Filename: "{app}\CsvDoctor.cmd"; IconFilename: "{app}\icon.ico"; Comment: "CSV / Excel 数据体检"
 Name: "{group}\CsvDoctor"; Filename: "{app}\CsvDoctor.cmd"; IconFilename: "{app}\icon.ico"
 Name: "{group}\卸载 CsvDoctor"; Filename: "{uninstallexe}"; IconFilename: "{app}\icon.ico"

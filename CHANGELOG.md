@@ -4,6 +4,30 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2027-01-01
+
+### Added
+
+- Excel 支持：CLI 与桌面版均可读取 `.xlsx` / `.xlsm`（零第三方依赖），解析共享字符串、内联字符串、数值、布尔与日期格式，日期序列号转 ISO 日期，复用 14 类检查规则。
+- 多文件批量体检：CLI 支持多个文件、目录递归与通配符，输出汇总表、逐文件问题与 `format: "batch"` 的 JSON 报告（含 `summary` / `files` / `errors`）；单文件失败不影响其余文件。
+- 桌面版多文件队列：一次拖入或选择多个文件，列表显示健康分与问题计数，点击切换详情，多文件时导出批量 JSON。
+- CLI 新增 `--sheet` 指定 Excel 工作表名或序号；桌面版新增「载入示例 Excel」。
+- 新增 5 项单元测试，覆盖 Excel 解析、工作表选择、批量汇总、目录展开与 CLI 子进程。
+
+### Changed
+
+- 版本号统一至 0.3.0（CLI、桌面界面、安装器与便携包）。
+- 单文件 JSON 报告新增 `format` 字段，原有字段保持不变。
+
+### Verification
+
+- 11/11 单元测试通过；桌面版与 CLI 对同一 `.xlsx`（store / deflate）结果一致（88 分，4 类相同问题码）。
+- 桌面版多文件队列、示例 CSV、安装器覆盖升级与独立窗口启动实测通过；敏感信息扫描 0 命中。
+
+### Known limitations
+
+- 不支持旧版二进制 `.xls`；桌面版 Excel 解压需支持 `deflate-raw` 的新版 Edge，默认读取第一张工作表。
+
 ## [0.2.0] - 2027-01-01
 
 首个公开发布版本。
@@ -32,5 +56,6 @@
 - 仅支持 CSV，暂不支持 Excel、多文件批量对比与自定义规则。
 - 只做检查，不做自动修复。
 
-[Unreleased]: https://github.com/netbit888/csvdoctor/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/netbit888/csvdoctor/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/netbit888/csvdoctor/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/netbit888/csvdoctor/releases/tag/v0.2.0
