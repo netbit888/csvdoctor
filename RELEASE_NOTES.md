@@ -15,6 +15,7 @@
 |---|---|---|
 | 免管理员安装器 | `CsvDoctor-Setup-0.3.0.exe` | 双击安装，默认 `%LOCALAPPDATA%\CsvDoctor`，含桌面/开始菜单入口与卸载程序 |
 | 便携包 | `CsvDoctor-portable-v0.3.0.zip` | 解压后双击 `CsvDoctor.cmd`，无需安装 |
+| 命令行包 | `csvdoctor-cli-0.3.0.zip` | 解压后含 `csvdoctor.py`、`test_csvdoctor.py`、README 与 LICENSE，仅需 Python 3 |
 | 命令行 | `csvdoctor.py` | `python csvdoctor.py a.csv b.xlsx 目录/ [--json out.json] [--sheet 表名] [--fail-on warn]` |
 
 桌面版以 Microsoft Edge App 模式打开独立无地址栏窗口，需本机已安装 Edge。
@@ -25,6 +26,7 @@
 |---|---|---|
 | `CsvDoctor-Setup-0.3.0.exe` | 2,053,570 | `f8cfea34d46dffa634b3c98258780704c533ab41186bae9ba1f8cc1481758c63` |
 | `CsvDoctor-portable-v0.3.0.zip` | 17,726 | `b91860c4bcca7006f77716e6d4513a6b288df8f7401c54f7893e4b1308f4ca6c` |
+| `csvdoctor-cli-0.3.0.zip` | 14,424 | `8ae8b2ac59a5275404dba5fd8aa1b88db8790f40cbf2472b5d54f1fa6db32d25` |
 
 下载后可用 `certutil -hashfile <文件> SHA256` 核对。
 
