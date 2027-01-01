@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+### Added
+
+- 演示动图 `docs/demo.gif`（CSV 体检 → Excel 体检 → 多文件队列）与静态图 `docs/demo.png`，README 内嵌展示。
+- GitHub Actions：`.github/workflows/ci.yml`（多版本 Python 单测 + CLI 回归门禁）与 `.github/workflows/data-gate.yml`（数据门禁示例）。
+- 桌面版支持 `#demo` / `#demo-xlsx` / `#demo-both` 演示链接。
+
+### Fixed
+
+- 桌面版判断示例 Excel 文件名时未去掉尖括号，导致「载入示例 Excel」被当 CSV 解析。
+
 ## [0.3.0] - 2027-01-01
 
 ### Added

@@ -2,6 +2,8 @@
 
 零依赖 CSV / Excel 数据体检工具：命令行 + Windows 桌面应用。自动识别编码与分隔符，检查表头、行结构、类型、缺失与异常值，输出健康分、问题清单（含行号）、列概览和 JSON 报告。支持多文件批量体检与汇总。全本地只读处理，不上传、不修改源文件。
 
+![CsvDoctor 演示：CSV 体检、Excel 体检与多文件队列](docs/demo.gif)
+
 ## 桌面版（Windows）
 
 从 Releases 下载任一形式：
@@ -40,6 +42,20 @@ python -m unittest test_csvdoctor.py               # 11 项单元测试
 - 仅支持 `.xlsx` / `.xlsm`，不支持旧版二进制 `.xls`（请先另存为 `.xlsx`）。
 - 桌面版 Excel 解压需支持 `deflate-raw` 的新版 Edge；不支持自定义工作表选择（默认第一张表，CLI 可用 `--sheet`）。
 - 只读检查，不提供自动修复；检查结果需人工复核。
+
+## GitHub Actions 集成
+
+仓库内含两个可直接复用的工作流：
+
+- `.github/workflows/ci.yml`：Python 3.9 / 3.11 / 3.13 跑单元测试 + CLI 回归门禁。
+- `.github/workflows/data-gate.yml`：数据门禁示例——把待入库的 CSV / Excel 放进 `data/`，出现 ERROR 时阻断并上传 JSON 报告（`--fail-on error`）。
+
+在自己的仓库里复用：把 `csvdoctor.py` 复制到仓库，然后加一步：
+
+```yaml
+- name: 数据体检
+  run: python csvdoctor.py data --json report.json --fail-on error
+```
 
 ## 构建
 

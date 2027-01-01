@@ -1,0 +1,32 @@
+# 数据门禁示例：把待入库的数据表放进 data/ 目录，
+# 出现 ERROR 时自动阻断流程并上传 JSON 报告，无需人工逐行核对。
+name: Data Gate
+
+on:
+  push:
+    paths:
+      - "data/**"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: 体检 data/ 下所有 CSV / Excel
+        run: |
+          if [ ! -d data ]; then
+            echo "::notice::data/ 目录不存在，跳过体检"
+            exit 0
+          fi
+          python csvdoctor.py data --json report.json --fail-on error
+      - name: 上传体检报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: csvdoctor-report
+          path: report.json
+          if-no-files-found: ignore

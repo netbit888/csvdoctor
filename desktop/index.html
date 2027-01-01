@@ -478,7 +478,7 @@ function finish(name, size, encoding, bom, delimiter, fmt, header, rows, issues,
 }
 
 async function analyzeBuffer(name, size, buf) {
-  if (/\.(xlsx|xlsm)$/i.test(name)) {
+  if (/\.(xlsx|xlsm)$/i.test(name.replace(/^<|>$/g, ""))) {
     const { all, sheet } = await readXlsx(buf);
     return checkRows(name, size, "xlsx:" + sheet, false, "", "xlsx", all);
   }
@@ -714,6 +714,17 @@ const drop = $("drop");
 drop.addEventListener("drop", e => { handleFiles(e.dataTransfer && e.dataTransfer.files); });
 window.addEventListener("dragover", e => e.preventDefault());
 window.addEventListener("drop", e => e.preventDefault());
+
+// 文档演示链接：#demo（示例脏数据）、#demo-xlsx（示例 Excel）、#demo-both（多文件队列）
+(async () => {
+  const h = location.hash;
+  if (h === "#demo") $("btnDemo").onclick();
+  else if (h === "#demo-xlsx") $("btnDemoXlsx").onclick();
+  else if (h === "#demo-both") {
+    $("btnDemo").onclick();
+    await $("btnDemoXlsx").onclick();
+  }
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: 单元测试（11 项）
+        run: python -m unittest -v test_csvdoctor.py
+      - name: CLI 示例体检回归
+        run: |
+          python csvdoctor.py --demo --json /tmp/demo-report.json --fail-on error || test $? -eq 1
+          python -c "
+          import json
+          d = json.load(open('/tmp/demo-report.json', encoding='utf-8'))
+          assert d['score'] == 74, d['score']
+          assert d['counts'] == {'ERROR': 1, 'WARN': 5, 'INFO': 1}, d['counts']
+          assert len(d['issues']) == 7, len(d['issues'])
+          print('CLI_REGRESSION_OK', d['score'], d['counts'])
+          "
+      - name: 批量模式与 Excel 读取自检
+        run: |
+          python csvdoctor.py csvdoctor.py test_csvdoctor.py --json /tmp/batch.json --fail-on never
+          python -c "
+          import json
+          d = json.load(open('/tmp/batch.json', encoding='utf-8'))
+          assert d['format'] == 'batch' and d['summary']['ok'] == 2
+          print('BATCH_OK', d['summary'])
+          "

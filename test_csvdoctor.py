@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """csvdoctor 单元测试（仅标准库）"""
+from __future__ import annotations
+
 import io
 import json
 import subprocess
