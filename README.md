@@ -47,7 +47,7 @@ python -m unittest test_csvdoctor.py               # 11 项单元测试
 
 仓库内含两个可直接复用的工作流：
 
-- `.github/workflows/ci.yml`：Python 3.9 / 3.11 / 3.13 跑单元测试 + CLI 回归门禁。
+- `.github/workflows/ci.yml`：Python 3.11 / 3.12 / 3.13 跑单元测试 + CLI 回归门禁。
 - `.github/workflows/data-gate.yml`：数据门禁示例——把待入库的 CSV / Excel 放进 `data/`，出现 ERROR 时阻断并上传 JSON 报告（`--fail-on error`）。
 
 在自己的仓库里复用：把 `csvdoctor.py` 复制到仓库，然后加一步：
