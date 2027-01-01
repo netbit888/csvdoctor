@@ -45,6 +45,11 @@ python desktop/generate_shortcut.py               # 生成桌面 .lnk 快捷方�
 
 只读源文件；不联网、不写注册表、不设开机自启。桌面版与 CLI 版共享同一套检查规则。
 
+## 文档
+
+- [发布说明](RELEASE_NOTES.md)（v0.2.0，含安装方式与 SHA256）
+- [更新日志](CHANGELOG.md)
+
 ## License
 
 MIT
